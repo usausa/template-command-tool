@@ -25,7 +25,7 @@ public sealed class DataSetCommand : DataCommandBase, ICommandHandler
         if (!TryResolveConnection(out var connection, out var error))
         {
             OutputWriter.WriteError(Output, error);
-            context.ExitCode = -1;
+            context.ExitCode = 1;
             return;
         }
 
@@ -33,14 +33,14 @@ public sealed class DataSetCommand : DataCommandBase, ICommandHandler
         if (client is null)
         {
             OutputWriter.WriteError(Output, "Authorize failed.");
-            context.ExitCode = -1;
+            context.ExitCode = 1;
             return;
         }
 
         if (!await client.SetAsync(Value))
         {
             OutputWriter.WriteError(Output, "Set failed.");
-            context.ExitCode = -1;
+            context.ExitCode = 1;
             return;
         }
 

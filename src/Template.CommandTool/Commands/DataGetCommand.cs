@@ -22,7 +22,7 @@ public sealed class DataGetCommand : DataCommandBase, ICommandHandler
         if (!TryResolveConnection(out var connection, out var error))
         {
             OutputWriter.WriteError(Output, error);
-            context.ExitCode = -1;
+            context.ExitCode = 1;
             return;
         }
 
@@ -30,7 +30,7 @@ public sealed class DataGetCommand : DataCommandBase, ICommandHandler
         if (client is null)
         {
             OutputWriter.WriteError(Output, "Authorize failed.");
-            context.ExitCode = -1;
+            context.ExitCode = 1;
             return;
         }
 
@@ -38,7 +38,7 @@ public sealed class DataGetCommand : DataCommandBase, ICommandHandler
         if (!value.HasValue)
         {
             OutputWriter.WriteError(Output, "Get failed.");
-            context.ExitCode = -1;
+            context.ExitCode = 1;
             return;
         }
 

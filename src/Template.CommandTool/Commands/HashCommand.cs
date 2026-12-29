@@ -20,7 +20,7 @@ public sealed class HashCommand : ICommandHandler
         if (!File.Exists(FilePath))
         {
             OutputWriter.WriteError(Output, "File not found.");
-            context.ExitCode = -1;
+            context.ExitCode = 1;
             return;
         }
 
