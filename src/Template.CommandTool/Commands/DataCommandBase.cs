@@ -33,7 +33,6 @@ public abstract class DataCommandBase
         this.setting = setting;
     }
 
-    // 優先順はオプション > プロファイル > 既定(Connection)
     protected bool TryResolveConnection([NotNullWhen(true)] out ConnectionParameter? connection, [NotNullWhen(false)] out string? error)
     {
         connection = null;

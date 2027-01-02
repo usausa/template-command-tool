@@ -21,11 +21,9 @@ public static class OutputWriter
         });
     }
 
-    // Text keeps the NG line. Json / Csv keep the same shape as a success so that the caller can parse it
     public static void WriteError(OutputFormat format, string message) =>
         Write(format, new { Success = false, Message = message }, static x => $"NG: {x.Message}");
 
-    // Header + one row. Column names follow the JSON naming
     private static string ToCsv<T>(T result)
     {
         var properties = typeof(T).GetProperties();
